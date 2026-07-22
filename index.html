@@ -1,0 +1,915 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Official site of Tanish Savita — gaming, app development, coding, ethical hacking and cybersecurity tutorials, built by Hell Nova Studios.">
+<meta property="og:title" content="UR Tanish Content">
+<meta property="og:description" content="Gaming, app development, coding, ethical hacking & cybersecurity — by Tanish Savita / Hell Nova Studios.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%234f8ef7'/%3E%3Cpath d='M9 16l5 5 9-10' stroke='%23fff' stroke-width='3' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<title>UR Tanish Content</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+:root{
+  --bg:#080810;
+  --surface:#0f0f1a;
+  --border:#1e1e30;
+  --blue:#4f8ef7;
+  --blue2:#1d9bf0;
+  --green:#00c864;
+  --yellow:#ffb400;
+  --red:#ff5050;
+  --text:#f0f0f0;
+  --muted:#9a9aab;
+}
+
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:var(--bg)}
+body{font-family:'Inter',Arial,sans-serif;color:var(--text);background:var(--bg);overflow-x:hidden;min-height:100vh}
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:#222;border-radius:4px}
+
+/* ── FOCUS VISIBILITY ── */
+a:focus-visible, button:focus-visible{
+  outline:2px solid var(--blue);outline-offset:3px;border-radius:4px;
+}
+
+/* ── LOAD ANIMATION ── */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes scaleIn{from{opacity:0;transform:scale(0.8)}to{opacity:1;transform:scale(1)}}
+@keyframes slideDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+@keyframes glow{0%,100%{box-shadow:0 0 20px rgba(79,142,247,.3)}50%{box-shadow:0 0 40px rgba(79,142,247,.6)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+@keyframes bY{0%,100%{opacity:1;box-shadow:0 0 6px var(--yellow)}50%{opacity:.15;box-shadow:none}}
+@keyframes bG{0%,100%{opacity:1;box-shadow:0 0 6px var(--green)}50%{opacity:.2;box-shadow:none}}
+@keyframes bR{0%,100%{opacity:1;box-shadow:0 0 6px var(--red)}50%{opacity:.1;box-shadow:none}}
+@keyframes bgPulse{0%,100%{opacity:.4}50%{opacity:.7}}
+@keyframes drawTick{to{stroke-dashoffset:0}}
+@keyframes spinSlow{from{transform:rotate(0deg)}to{transform:rotate(360deg)}}
+
+/* ── NAV ── */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(8,8,16,.9);
+  -webkit-backdrop-filter:blur(10px);
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid var(--border);
+  padding:14px 24px;display:flex;align-items:center;justify-content:space-between;
+  animation:slideDown .6s cubic-bezier(.22,1,.36,1) both;
+}
+.nav-logo{display:flex;align-items:center;gap:8px;font-weight:700;font-size:.95rem}
+.nav-links{display:flex;gap:20px;align-items:center}
+.nav-links a{color:var(--muted);text-decoration:none;font-size:13px;transition:color .2s}
+.nav-links a:hover{color:var(--text)}
+.nav-toggle{
+  display:none;background:none;border:1px solid var(--border);
+  border-radius:8px;width:36px;height:36px;color:var(--text);
+  cursor:pointer;flex-direction:column;align-items:center;justify-content:center;gap:4px;
+}
+.nav-toggle span{width:18px;height:2px;background:var(--text);border-radius:2px;transition:transform .25s,opacity .25s}
+.nav-toggle.open span:nth-child(1){transform:translateY(6px) rotate(45deg)}
+.nav-toggle.open span:nth-child(2){opacity:0}
+.nav-toggle.open span:nth-child(3){transform:translateY(-6px) rotate(-45deg)}
+
+/* ── BADGE (custom, not a copy of any platform's mark) ── */
+.badge-check{display:inline-flex;align-items:center;width:18px;height:18px;vertical-align:middle;margin-left:2px;flex-shrink:0}
+.badge-check svg{width:18px;height:18px;display:block}
+.badge-check .ring{fill:var(--blue)}
+.badge-check .tick{
+  fill:none;stroke:#0a0a12;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:16;stroke-dashoffset:0;
+}
+.badge-check.animate .tick{stroke-dashoffset:16;animation:drawTick .5s ease .9s forwards}
+
+/* ── SECURITY NOTICE OVERLAY ── */
+.notice-overlay{
+  position:fixed;inset:0;z-index:500;
+  background:#050508;
+  display:flex;align-items:center;justify-content:center;
+  padding:20px;
+  overflow:hidden;
+  opacity:0;visibility:hidden;
+  transition:opacity .45s ease,visibility 0s linear .45s;
+}
+.notice-overlay.show{
+  opacity:1;visibility:visible;
+  transition:opacity .45s ease;
+}
+.notice-overlay.closing{opacity:0;visibility:hidden;transition:opacity .35s ease,visibility 0s linear .35s}
+.notice-neon{
+  position:absolute;inset:-8%;
+  background:
+    radial-gradient(circle at 20% 25%, rgba(0,200,255,.32), transparent 45%),
+    radial-gradient(circle at 80% 30%, rgba(79,142,247,.35), transparent 45%),
+    radial-gradient(circle at 50% 80%, rgba(29,155,240,.3), transparent 50%);
+  filter:blur(24px);
+  will-change:transform;
+  transform:translateZ(0);
+  animation:neonDrift 10s ease-in-out infinite alternate;
+  pointer-events:none;
+}
+@keyframes neonDrift{
+  0%{transform:translate(0,0) scale(1)}
+  50%{transform:translate(3%,-4%) scale(1.12)}
+  100%{transform:translate(-4%,3%) scale(1.05)}
+}
+.notice-card{
+  position:relative;z-index:1;
+  max-width:520px;width:100%;
+  max-height:min(84vh,640px);
+  overflow-y:auto;
+  background:linear-gradient(160deg,#070c14 0%,#0a1524 55%,#080b16 100%);
+  border:1px solid rgba(79,142,247,.4);
+  border-radius:20px;padding:32px 28px;
+  box-shadow:0 30px 80px rgba(0,0,0,.7),0 0 50px rgba(29,155,240,.18);
+  opacity:0;transform:scale(.85);
+  transition:opacity .4s cubic-bezier(.34,1.56,.64,1) .12s,transform .4s cubic-bezier(.34,1.56,.64,1) .12s;
+}
+.notice-overlay.show .notice-card{opacity:1;transform:scale(1)}
+.notice-card::-webkit-scrollbar{width:5px}
+.notice-card::-webkit-scrollbar-thumb{background:rgba(79,142,247,.4);border-radius:4px}
+.notice-icon{
+  width:54px;height:54px;border-radius:14px;
+  background:rgba(79,142,247,.14);border:1px solid rgba(79,142,247,.35);
+  display:flex;align-items:center;justify-content:center;
+  font-size:24px;margin-bottom:16px;
+  animation:noticePulse 2.2s ease-in-out infinite;
+}
+@keyframes noticePulse{0%,100%{box-shadow:0 0 0 rgba(79,142,247,.35)}50%{box-shadow:0 0 22px rgba(79,142,247,.4)}}
+.notice-card h2{font-size:1.15rem;font-weight:800;margin-bottom:14px;color:#fff}
+.notice-card p{font-size:13.5px;line-height:1.85;color:#e6eef6;font-weight:600;margin-bottom:14px}
+.notice-card p:last-of-type{margin-bottom:24px;color:#a9c6e8}
+.notice-card p strong{color:#4f8ef7}
+.notice-btn{
+  position:sticky;bottom:-2px;
+  width:100%;padding:14px 20px;border:none;border-radius:28px;
+  background:linear-gradient(135deg,var(--blue),var(--blue2));
+  color:#fff;font-size:14px;font-weight:800;letter-spacing:.3px;cursor:pointer;
+  box-shadow:0 6px 24px rgba(79,142,247,.4),0 0 0 1px rgba(255,255,255,.06) inset;
+  transition:transform .2s,box-shadow .2s;
+  animation:noticePulse 2.2s ease-in-out infinite;
+}
+.notice-btn:hover{transform:translateY(-2px);box-shadow:0 10px 32px rgba(79,142,247,.55)}
+.notice-btn:active{transform:translateY(0)}
+body.notice-lock{overflow:hidden}
+
+/* ── HERO ── */
+.hero{
+  min-height:100vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;
+  text-align:center;padding:100px 20px 60px;
+  position:relative;overflow:hidden;
+}
+.hero-canvas{
+  position:absolute;inset:0;width:100%;height:100%;
+  pointer-events:none;display:block;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:radial-gradient(ellipse 80% 60% at 50% 40%, rgba(79,142,247,.08) 0%, transparent 70%);
+  animation:bgPulse 4s ease-in-out infinite;
+  pointer-events:none;
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(79,142,247,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(79,142,247,.04) 1px,transparent 1px);
+  background-size:60px 60px;
+  pointer-events:none;
+  -webkit-mask-image:radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 90%);
+  mask-image:radial-gradient(ellipse 70% 60% at 50% 40%, #000 40%, transparent 90%);
+}
+
+.profile-wrap{
+  position:relative;margin-bottom:28px;
+  animation:scaleIn .8s cubic-bezier(.34,1.56,.64,1) .2s both;
+}
+.profile-ring{
+  width:124px;height:124px;border-radius:50%;
+  background:linear-gradient(135deg,var(--blue),#7b5ea7);
+  padding:3px;animation:glow 3s ease-in-out infinite;
+}
+.profile-img{
+  width:118px;height:118px;border-radius:50%;
+  object-fit:cover;display:block;
+  border:3px solid var(--bg);
+}
+
+.hero h1{
+  font-size:clamp(1.6rem,5vw,2.6rem);font-weight:800;
+  line-height:1.2;margin-bottom:16px;
+  animation:fadeUp .7s cubic-bezier(.22,1,.36,1) .45s both;
+  display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:8px;
+}
+.hero-sub{
+  max-width:560px;color:var(--muted);font-size:14px;line-height:1.8;
+  animation:fadeUp .7s cubic-bezier(.22,1,.36,1) .6s both;
+}
+.hero-sub strong{color:var(--text)}
+.tagline{
+  display:flex;gap:16px;flex-wrap:wrap;justify-content:center;
+  margin-top:14px;
+  animation:fadeUp .7s cubic-bezier(.22,1,.36,1) .72s both;
+}
+.tag-item{
+  font-size:12px;color:var(--blue);
+  padding:4px 12px;border:1px solid rgba(79,142,247,.25);
+  border-radius:20px;background:rgba(79,142,247,.07);
+}
+.hero-btns{
+  display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:28px;
+  animation:fadeUp .7s cubic-bezier(.22,1,.36,1) .85s both;
+}
+.btn-primary{
+  padding:12px 24px;background:linear-gradient(135deg,var(--blue),#1d9bf0);
+  color:#fff;border-radius:28px;text-decoration:none;font-size:13px;font-weight:600;
+  box-shadow:0 4px 20px rgba(79,142,247,.35);
+  transition:transform .2s,box-shadow .2s;
+}
+.btn-primary:hover{transform:translateY(-3px);box-shadow:0 8px 28px rgba(79,142,247,.5)}
+.btn-ghost{
+  padding:12px 24px;background:transparent;
+  border:1px solid var(--border);color:var(--text);
+  border-radius:28px;text-decoration:none;font-size:13px;
+  transition:border-color .2s,background .2s,transform .2s;
+}
+.btn-ghost:hover{border-color:#444;background:rgba(255,255,255,.04);transform:translateY(-3px)}
+.scroll-cue{
+  position:absolute;bottom:26px;left:50%;transform:translateX(-50%);
+  width:22px;height:36px;border:2px solid var(--border);border-radius:14px;
+  animation:fadeIn 1s ease 1.4s both;
+}
+.scroll-cue::before{
+  content:'';position:absolute;top:6px;left:50%;width:4px;height:8px;
+  background:var(--blue);border-radius:2px;transform:translateX(-50%);
+  animation:float 1.6s ease-in-out infinite;
+}
+
+/* ── SECTION ── */
+.sec{max-width:900px;margin:0 auto;padding:80px 20px;content-visibility:auto;contain-intrinsic-size:1px 700px}
+.sec-label{
+  text-align:center;font-size:11px;font-weight:600;letter-spacing:2px;
+  color:var(--blue);text-transform:uppercase;margin-bottom:10px;
+}
+.sec-title{text-align:center;font-size:1.5rem;font-weight:700;margin-bottom:36px}
+
+/* ── GRADIENT CARD ── */
+.gcard{
+  background:linear-gradient(135deg,#0d1520 0%,#0a1930 60%,#0d1228 100%);
+  border:1px solid rgba(79,142,247,.2);
+  border-radius:20px;padding:28px;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+  position:relative;overflow:hidden;
+  contain:layout paint;
+}
+.gcard::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 40% at 50% 0%,rgba(79,142,247,.08),transparent);
+  pointer-events:none;
+}
+.gcard:hover{
+  border-color:rgba(79,142,247,.45);
+  transform:translateY(-4px);
+  box-shadow:0 12px 40px rgba(79,142,247,.15);
+}
+.gcard-head{display:flex;align-items:center;gap:14px;margin-bottom:16px}
+.gcard-icon{
+  width:50px;height:50px;border-radius:14px;
+  background:linear-gradient(135deg,var(--blue),#1d9bf0);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;flex-shrink:0;
+  box-shadow:0 4px 16px rgba(79,142,247,.35);
+}
+.gcard-head h3{font-size:1rem;font-weight:700;margin-bottom:3px}
+.gcard-head span{font-size:11px;color:var(--blue);font-weight:500}
+.gcard-desc{color:#9ab5cc;font-size:13px;line-height:1.75;margin-bottom:16px;position:relative;z-index:1}
+.gcard-tags{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px;position:relative;z-index:1}
+.gtag{padding:4px 12px;border-radius:20px;font-size:11px;font-weight:500}
+.gt-blue{background:rgba(79,142,247,.1);color:var(--blue);border:1px solid rgba(79,142,247,.2)}
+.gt-green{background:rgba(0,200,100,.1);color:var(--green);border:1px solid rgba(0,200,100,.2)}
+.gt-yellow{background:rgba(255,180,0,.1);color:var(--yellow);border:1px solid rgba(255,180,0,.2)}
+.store-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:11px 22px;
+  background:linear-gradient(135deg,var(--blue),#1d9bf0);
+  color:#fff;font-size:13px;font-weight:600;
+  border-radius:28px;text-decoration:none;
+  box-shadow:0 4px 16px rgba(79,142,247,.3);
+  transition:transform .2s,box-shadow .2s;
+  position:relative;z-index:1;
+}
+.store-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(79,142,247,.5)}
+
+/* ── STATUS CARDS ── */
+.sc{
+  background:linear-gradient(135deg,#0d1520,#0a1930);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:18px;padding:20px 22px;margin-bottom:14px;
+  display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;
+  transition:border-color .3s,transform .3s,box-shadow .3s;
+  position:relative;overflow:hidden;
+  contain:layout paint;
+}
+.sc::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 50% 60% at 0% 50%,rgba(79,142,247,.05),transparent);
+  pointer-events:none;
+}
+.sc:hover{
+  border-color:rgba(79,142,247,.3);
+  transform:translateY(-3px);
+  box-shadow:0 8px 30px rgba(0,0,0,.3);
+}
+.sc-left h3{font-size:.95rem;font-weight:600;margin-bottom:5px}
+.sc-left p{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:8px}
+.sc-left a{color:var(--blue);font-size:12px;text-decoration:none;font-weight:500;transition:color .2s}
+.sc-left a:hover{color:#7ab3ff}
+.badge{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:6px 14px;border-radius:20px;font-size:11px;font-weight:600;
+  white-space:nowrap;flex-shrink:0;
+}
+.bdev{background:rgba(255,180,0,.1);color:var(--yellow);border:1px solid rgba(255,180,0,.2)}
+.bdone{background:rgba(0,200,100,.1);color:var(--green);border:1px solid rgba(0,200,100,.2)}
+.bbug{background:rgba(255,80,80,.1);color:var(--red);border:1px solid rgba(255,80,80,.2)}
+.dot{width:7px;height:7px;border-radius:50%;display:inline-block;flex-shrink:0}
+.dy{background:var(--yellow);animation:bY 1.2s ease-in-out infinite}
+.dg{background:var(--green);animation:bG 1.8s ease-in-out infinite}
+.dr{background:var(--red);animation:bR .9s ease-in-out infinite}
+
+/* ── TOOLS CARD ── */
+.tcard{
+  background:linear-gradient(135deg,#0d1520,#0a1930);
+  border:1px solid rgba(255,255,255,.07);
+  border-radius:18px;padding:22px;margin-bottom:14px;
+  transition:border-color .3s,transform .3s;
+  contain:layout paint;
+}
+.tcard:hover{border-color:rgba(79,142,247,.3);transform:translateY(-3px)}
+.tcard p{font-size:13px;color:var(--muted);line-height:1.7}
+
+/* ── CONTACT / SUPPORT ── */
+.contact-wrap{max-width:900px;margin:0 auto;padding:0 20px 80px;content-visibility:auto;contain-intrinsic-size:1px 400px}
+.contact{
+  background:linear-gradient(135deg,var(--blue) 0%,var(--blue2) 55%,#1660c9 100%);
+  border-radius:24px;padding:44px 32px;text-align:center;position:relative;overflow:hidden;
+  box-shadow:0 20px 50px rgba(79,142,247,.25);
+}
+.contact::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse 60% 80% at 80% 0%,rgba(255,255,255,.18),transparent 60%);
+  pointer-events:none;
+}
+.contact-icon{
+  width:56px;height:56px;border-radius:16px;background:rgba(255,255,255,.15);
+  display:flex;align-items:center;justify-content:center;font-size:24px;
+  margin:0 auto 16px;position:relative;z-index:1;
+}
+.contact h2{font-size:1.4rem;font-weight:800;margin-bottom:8px;color:#fff;position:relative;z-index:1}
+.contact p{font-size:13px;color:rgba(255,255,255,.85);max-width:440px;margin:0 auto 22px;line-height:1.7;position:relative;z-index:1}
+.contact-email{
+  display:inline-flex;align-items:center;gap:10px;
+  background:rgba(8,8,16,.25);border:1px solid rgba(255,255,255,.3);
+  padding:13px 26px;border-radius:28px;color:#fff;text-decoration:none;
+  font-size:14px;font-weight:600;position:relative;z-index:1;
+  transition:transform .2s,background .2s;
+}
+.contact-email:hover{transform:translateY(-3px);background:rgba(8,8,16,.4)}
+
+/* ── SOCIAL / CONNECT ── */
+.social-wrap{max-width:900px;margin:0 auto;padding:0 20px 70px;content-visibility:auto;contain-intrinsic-size:1px 400px}
+.social-grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:14px;
+}
+.social-card{
+  display:flex;flex-direction:column;align-items:center;gap:10px;
+  padding:22px 14px;border-radius:16px;text-decoration:none;
+  background:linear-gradient(135deg,#0d1520,#0a1930);
+  border:1px solid rgba(255,255,255,.07);
+  transition:transform .3s,border-color .3s,box-shadow .3s;
+  contain:layout paint;
+}
+.social-card:hover{transform:translateY(-5px)}
+.social-icon{
+  width:44px;height:44px;border-radius:12px;
+  display:flex;align-items:center;justify-content:center;
+  color:#fff;flex-shrink:0;
+}
+.social-icon svg{width:22px;height:22px;fill:currentColor}
+.social-card span{font-size:12px;font-weight:600;color:var(--muted)}
+.social-card:hover span{color:var(--text)}
+.sc-youtube .social-icon{background:linear-gradient(135deg,#ff4a4a,#c92e2e)}
+.sc-youtube:hover{border-color:rgba(255,74,74,.4);box-shadow:0 12px 30px rgba(255,74,74,.15)}
+.sc-devto .social-icon{background:#0a0a0a}
+.sc-devto:hover{border-color:rgba(255,255,255,.35);box-shadow:0 12px 30px rgba(255,255,255,.1)}
+.sc-linkedin .social-icon{background:linear-gradient(135deg,#0a66c2,#0958a5)}
+.sc-linkedin:hover{border-color:rgba(10,102,194,.45);box-shadow:0 12px 30px rgba(10,102,194,.18)}
+.sc-pinterest .social-icon{background:linear-gradient(135deg,#e60023,#ad001a)}
+.sc-pinterest:hover{border-color:rgba(230,0,35,.4);box-shadow:0 12px 30px rgba(230,0,35,.15)}
+.sc-x .social-icon{background:linear-gradient(135deg,#2a2a35,#0a0a10)}
+.sc-x:hover{border-color:rgba(255,255,255,.25);box-shadow:0 12px 30px rgba(255,255,255,.08)}
+
+/* ── FOOTER ── */
+footer{
+  text-align:center;padding:48px 20px;
+  border-top:1px solid var(--border);
+  color:var(--muted);font-size:12px;line-height:2.2;
+}
+.footer-logo{font-size:1rem;font-weight:700;color:var(--text);margin-bottom:8px;display:flex;align-items:center;justify-content:center;gap:6px}
+
+/* ── SCROLL REVEAL (re-triggers both ways) ── */
+.reveal{
+  opacity:0;transform:translateY(44px) scale(.98);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
+  will-change:transform,opacity;
+  backface-visibility:hidden;
+}
+.reveal.visible{opacity:1;transform:translateY(0) scale(1)}
+.reveal-left{
+  opacity:0;transform:translateX(-40px);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
+}
+.reveal-left.visible{opacity:1;transform:translateX(0)}
+.reveal-right{
+  opacity:0;transform:translateX(40px);
+  transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1);
+}
+.reveal-right.visible{opacity:1;transform:translateX(0)}
+
+/* stagger children of a revealing group */
+.stagger > *{transition-delay:calc(var(--i, 0) * 90ms)}
+
+/* progress bar tied to scroll */
+.progress-bar{
+  position:fixed;top:0;left:0;height:3px;background:linear-gradient(90deg,var(--blue),var(--blue2));
+  width:0%;z-index:200;transition:width .1s linear;
+}
+
+/* ── MOBILE NAV DRAWER ── */
+@media(max-width:600px){
+  .nav-toggle{display:flex}
+  .nav-links{
+    position:fixed;top:57px;left:0;right:0;
+    background:rgba(8,8,16,.97);
+    -webkit-backdrop-filter:blur(8px);
+    backdrop-filter:blur(8px);
+    flex-direction:column;align-items:flex-start;gap:0;
+    border-bottom:1px solid var(--border);
+    max-height:0;overflow:hidden;
+    transition:max-height .35s ease;
+  }
+  .nav-links.open{max-height:220px}
+  .nav-links a{width:100%;padding:14px 24px;border-top:1px solid var(--border)}
+  .hero h1{font-size:1.5rem}
+  .sc{flex-direction:column;align-items:flex-start}
+}
+
+@media(prefers-reduced-motion:reduce){
+  *{animation:none!important;transition:none!important}
+  .reveal,.reveal-left,.reveal-right{opacity:1;transform:none}
+}
+</style>
+</head>
+<body>
+
+<div class="notice-overlay" id="noticeOverlay" role="dialog" aria-modal="true" aria-labelledby="noticeTitle">
+  <div class="notice-neon" aria-hidden="true"></div>
+  <div class="notice-card">
+    <div class="notice-icon" aria-hidden="true">⚠️</div>
+    <h2 id="noticeTitle">⚠️ Security Notice</h2>
+    <p>By continuing, you acknowledge that all tutorials, tools, resources, and content available on <strong>UR TANiSH ConTEnT</strong> are provided for educational and ethical purposes only. You are solely responsible for how you use the information provided.</p>
+    <p>Any unauthorized, illegal, or unethical use is strictly discouraged, and the website owner shall not be held responsible for any misuse or resulting consequences.</p>
+    <p>By clicking I Agree, you confirm that you have read and accepted this notice.</p>
+    <button class="notice-btn" id="noticeContinue">I Agree</button>
+  </div>
+</div>
+
+<div class="progress-bar" id="progressBar"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="https://sites.google.com/view/ur-tanish-content-official-/home" class="nav-logo" style="text-decoration:none;color:inherit;">
+    UR Tanish Content
+    <span class="badge-check" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle class="ring" cx="12" cy="12" r="11"/><path class="tick" d="M7 12.5l3.2 3.2L17 9"/></svg>
+    </span>
+  </a>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <a href="#apps">Apps</a>
+    <a href="#emulators">Downloads</a>
+    <a href="#news">Dev News</a>
+    <a href="#tools">Security</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <canvas id="heroCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+
+  <div class="profile-wrap">
+    <div class="profile-ring">
+      <img src="data:image/webp;base64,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" class="profile-img" alt="UTC — UR Tanish Content logo" width="118" height="118" loading="eager" decoding="async">
+    </div>
+  </div>
+
+  <h1>
+    UR Tanish Content
+    <span class="badge-check animate" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle class="ring" cx="12" cy="12" r="11"/><path class="tick" d="M7 12.5l3.2 3.2L17 9"/></svg>
+    </span>
+  </h1>
+
+  <p class="hero-sub">
+    🎮 The official site of <strong>Tanish Savita</strong> 🇮🇳<br>
+    Gaming, app development, coding, ethical hacking &amp; cybersecurity tutorials.
+  </p>
+
+  <div class="tagline">
+    <span class="tag-item">🎮 Gaming</span>
+    <span class="tag-item">📱 Apps</span>
+    <span class="tag-item">💻 Coding</span>
+    <span class="tag-item">🔐 Ethical Hacking</span>
+    <span class="tag-item">🌐 Cybersecurity</span>
+  </div>
+
+  <div class="hero-btns">
+    <a href="#apps" class="btn-primary">Explore Apps</a>
+    <a href="#news" class="btn-ghost">Dev News</a>
+    <a href="#tools" class="btn-ghost">Security Tools</a>
+  </div>
+
+  <div class="scroll-cue" aria-hidden="true"></div>
+</section>
+
+<!-- APPS -->
+<section class="sec" id="apps">
+  <p class="sec-label reveal">Our Products</p>
+  <h2 class="sec-title reveal">📱 Download My Personal Developed App</h2>
+  <div class="gcard reveal">
+    <div class="gcard-head">
+      <div class="gcard-icon">📱</div>
+      <div>
+        <h3>Hell Nova Studios</h3>
+        <span>Official Developer</span>
+      </div>
+    </div>
+    <p class="gcard-desc">
+      This is the one place to find all my apps. Every app here is built from the ground up, entirely by me.
+      Designed to be simple to use, fast to run, and continuously improved with regular updates. 🚀
+    </p>
+    <div class="gcard-tags">
+      <span class="gtag gt-blue">Android</span>
+      <span class="gtag gt-green">Free</span>
+      <span class="gtag gt-yellow">Apps from Hell Nova Studios</span>
+    </div>
+    <!-- TODO: replace # with your Play Store / apps listing URL -->
+    <a href="#" class="store-btn">🏪 View All Apps →</a>
+  </div>
+</section>
+
+<!-- EMULATORS & ISO -->
+<section class="sec" id="emulators">
+  <p class="sec-label reveal">Downloads</p>
+  <h2 class="sec-title reveal">💽 Emulators &amp; ISO Downloads</h2>
+
+  <div class="gcard reveal" style="margin-bottom:16px;">
+    <div class="gcard-head">
+      <div class="gcard-icon">🕹️</div>
+      <div>
+        <h3>Emulators</h3>
+        <span>Run classic systems on PC &amp; Android</span>
+      </div>
+    </div>
+    <p class="gcard-desc">
+      Handpicked, tested emulators for retro consoles and Android — optimized for low-spec devices,
+      regularly updated, and completely free. Always download from official sources only. 🎮
+    </p>
+    <div class="gcard-tags">
+      <span class="gtag gt-blue">Windows</span>
+      <span class="gtag gt-blue">Android</span>
+      <span class="gtag gt-green">Free</span>
+    </div>
+    <!-- TODO: replace # with your real emulator download page -->
+    <a href="#" class="store-btn">📥 Browse Emulators →</a>
+  </div>
+
+  <div class="gcard reveal">
+    <div class="gcard-head">
+      <div class="gcard-icon">💿</div>
+      <div>
+        <h3>ISO Images</h3>
+        <span>OS &amp; system images, verified builds</span>
+      </div>
+    </div>
+    <p class="gcard-desc">
+      Clean, checksum-verified ISO images for OS installs and system setups. Every file listed here
+      is scanned and mirrored for stable, fast downloads. 💾
+    </p>
+    <div class="gcard-tags">
+      <span class="gtag gt-yellow">Verified</span>
+      <span class="gtag gt-green">Free</span>
+      <span class="gtag gt-blue">Direct Links</span>
+    </div>
+    <!-- TODO: replace # with your real ISO download page -->
+    <a href="#" class="store-btn">📥 Browse ISOs →</a>
+  </div>
+</section>
+
+<!-- DEV NEWS -->
+<section class="sec" id="news">
+  <p class="sec-label reveal">Updates</p>
+  <h2 class="sec-title reveal">🚀 Development News</h2>
+
+  <div class="sc reveal-left">
+    <div class="sc-left">
+      <h3>SETU Browser</h3>
+      <p>Privacy-focused browser — core engine under active development.</p>
+      <!-- TODO: replace # with the real details link -->
+      <a href="#">Know More →</a>
+    </div>
+    <span class="badge bdev"><span class="dot dy"></span>In Development</span>
+  </div>
+
+  <div class="sc reveal-left">
+    <div class="sc-left">
+      <h3>UI Redesign</h3>
+      <p>Full interface overhaul — cleaner layout, dark-first design system.</p>
+      <!-- TODO: replace # with the real details link -->
+      <a href="#">Know More →</a>
+    </div>
+    <span class="badge bdone"><span class="dot dg"></span>Completed</span>
+  </div>
+
+  <div class="sc reveal-left">
+    <div class="sc-left">
+      <h3>Bug Fix — v0.3.1</h3>
+      <p>Critical crash fix on startup and memory leak patch in progress.</p>
+      <!-- TODO: replace # with the real details link -->
+      <a href="#">Know More →</a>
+    </div>
+    <span class="badge bbug"><span class="dot dr"></span>Fixing</span>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="sec" id="tools">
+  <p class="sec-label reveal">Resources</p>
+  <h2 class="sec-title reveal">🛡️ Cyber Security Resources</h2>
+  <div class="tcard reveal">
+    <p>Security learning resources coming soon. Stay tuned for ethical hacking guides, CTF writeups, and cybersecurity tutorials.</p>
+  </div>
+</section>
+
+<!-- CONTACT / SUPPORT -->
+<div class="contact-wrap" id="contact">
+  <div class="contact reveal">
+    <div class="contact-icon" aria-hidden="true">✉️</div>
+    <h2>Help &amp; Support</h2>
+    <p>Questions, bug reports, or collab ideas — reach out directly and I'll get back to you.</p>
+    <a href="mailto:utc.tech07@gmail.com" class="contact-email">📧 utc.tech07@gmail.com</a>
+  </div>
+</div>
+
+<!-- CONNECT / SOCIAL -->
+<div class="social-wrap">
+  <p class="sec-label reveal">Stay In Touch</p>
+  <h2 class="sec-title reveal">🔗 Connect With Us</h2>
+  <div class="social-grid reveal">
+    <a href="https://youtube.com/@tanish_savita?si=UeUuZwVxsB6M-o_J" target="_blank" rel="noopener noreferrer" class="social-card sc-youtube" aria-label="YouTube">
+      <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M23.5 6.2a3 3 0 0 0-2.1-2.1C19.5 3.5 12 3.5 12 3.5s-7.5 0-9.4.6A3 3 0 0 0 .5 6.2 31 31 0 0 0 0 12a31 31 0 0 0 .5 5.8 3 3 0 0 0 2.1 2.1c1.9.6 9.4.6 9.4.6s7.5 0 9.4-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 24 12a31 31 0 0 0-.5-5.8ZM9.6 15.5v-7l6.3 3.5-6.3 3.5Z"/></svg></span>
+      <span>YouTube</span>
+    </a>
+    <a href="https://dev.to/tanish_savita" target="_blank" rel="noopener noreferrer" class="social-card sc-devto" aria-label="Dev.to">
+      <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M4.9 7.2h3.6c1.9 0 3 1.1 3 3v3.6c0 1.9-1.1 3-3 3H4.9V7.2Zm2 1.8v6h1.4c.8 0 1.2-.4 1.2-1.2v-3.6c0-.8-.4-1.2-1.2-1.2H6.9Zm7.1-1.8h5.1v1.8h-3.1v1.5h2.6v1.8h-2.6v1.5h3.1v1.8h-5.1V7.2Zm-11 9.6L0 7.2h2.2l1.6 6.4 1.6-6.4h2.1l-2.8 9.6H3Z"/></svg></span>
+      <span>Dev.to</span>
+    </a>
+    <a href="https://in.linkedin.com/in/tanish-savita-70948b395" target="_blank" rel="noopener noreferrer" class="social-card sc-linkedin" aria-label="LinkedIn">
+      <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M20.45 20.45h-3.55v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.15 1.45-2.15 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.63-1.85 3.36-1.85 3.6 0 4.27 2.37 4.27 5.45v6.29ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45Z"/></svg></span>
+      <span>LinkedIn</span>
+    </a>
+    <a href="https://pin.it/1VNNPpOQq" target="_blank" rel="noopener noreferrer" class="social-card sc-pinterest" aria-label="Pinterest">
+      <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.5 2 2 6.4 2 12c0 4.3 2.6 8 6.4 9.5-.1-.8-.2-2 0-2.9l1.3-5.7s-.3-.7-.3-1.6c0-1.5.9-2.7 2-2.7.9 0 1.4.7 1.4 1.6 0 1-.6 2.4-.9 3.7-.3 1.1.5 2 1.6 2 1.9 0 3.2-2.4 3.2-5.3 0-2.2-1.5-3.9-4.2-3.9-3 0-4.9 2.3-4.9 4.8 0 .9.3 1.5.7 2 .2.2.2.3.1.6l-.2 1c-.1.3-.3.4-.6.3-1.6-.7-2.4-2.5-2.4-4.6 0-3.4 2.9-7.5 8.5-7.5 4.6 0 7.6 3.3 7.6 6.9 0 4.7-2.6 8.2-6.4 8.2-1.3 0-2.5-.7-2.9-1.5l-.8 3.2c-.3 1.1-.9 2.2-1.4 3 .9.3 1.9.4 3 .4 5.5 0 10-4.4 10-10S17.5 2 12 2Z"/></svg></span>
+      <span>Pinterest</span>
+    </a>
+    <a href="https://x.com/URTanishContent" target="_blank" rel="noopener noreferrer" class="social-card sc-x" aria-label="X (Twitter)">
+      <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M18.24 2.75h3.3l-7.2 8.23 8.47 11.27h-6.63l-5.2-6.8-5.94 6.8H1.73l7.7-8.8L1.3 2.75h6.8l4.7 6.22 5.44-6.22Zm-1.16 17.5h1.83L7 4.62H5.04l12.04 15.63Z"/></svg></span>
+      <span>X</span>
+    </a>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">
+    UR Tanish Content
+    <span class="badge-check" aria-hidden="true">
+      <svg viewBox="0 0 24 24"><circle class="ring" cx="12" cy="12" r="11"/><path class="tick" d="M7 12.5l3.2 3.2L17 9"/></svg>
+    </span>
+  </div>
+  <p>© 2026 UR Tanish Content</p>
+  <p>Powered by Hell Nova Studios™</p>
+  <p>All Rights Reserved.</p>
+</footer>
+
+<script>
+// ── Hero particle field: dependency-free canvas, DPR-aware, mouse-reactive ──
+(function(){
+  var canvas = document.getElementById('heroCanvas');
+  if(!canvas) return;
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion) return;
+
+  var ctx = canvas.getContext('2d', {alpha:true});
+  var hero = canvas.parentElement;
+  var W=0, H=0, DPR=Math.min(window.devicePixelRatio||1, 2);
+  var particles = [];
+  var mouse = {x:null, y:null, active:false};
+  var raf = null;
+  var running = true;
+
+  function count(){
+    var area = W*H;
+    return Math.max(28, Math.min(90, Math.round(area/16000)));
+  }
+
+  function resize(){
+    var rect = hero.getBoundingClientRect();
+    W = rect.width; H = rect.height;
+    canvas.width = Math.round(W*DPR);
+    canvas.height = Math.round(H*DPR);
+    canvas.style.width = W+'px';
+    canvas.style.height = H+'px';
+    ctx.setTransform(DPR,0,0,DPR,0,0);
+    var target = count();
+    if(particles.length < target){
+      while(particles.length < target) particles.push(makeParticle());
+    } else {
+      particles.length = target;
+    }
+  }
+
+  function makeParticle(){
+    return {
+      x: Math.random()*W,
+      y: Math.random()*H,
+      vx: (Math.random()-0.5)*0.18,
+      vy: (Math.random()-0.5)*0.18,
+      r: Math.random()*1.6+0.6,
+      a: Math.random()*0.5+0.15
+    };
+  }
+
+  var linkDist = 130, linkDistSq = linkDist*linkDist;
+  var mouseDist = 150, mouseDistSq = mouseDist*mouseDist;
+
+  function step(){
+    if(!running){ raf = requestAnimationFrame(step); return; }
+    ctx.clearRect(0,0,W,H);
+
+    for(var i=0;i<particles.length;i++){
+      var p = particles[i];
+      p.x += p.vx; p.y += p.vy;
+      if(p.x < 0 || p.x > W) p.vx *= -1;
+      if(p.y < 0 || p.y > H) p.vy *= -1;
+
+      if(mouse.active){
+        var dx = p.x-mouse.x, dy = p.y-mouse.y;
+        var dsq = dx*dx+dy*dy;
+        if(dsq < mouseDistSq){
+          var f = (1 - dsq/mouseDistSq) * 0.03;
+          p.vx += dx*f*0.02; p.vy += dy*f*0.02;
+        }
+      }
+      p.vx *= 0.995; p.vy *= 0.995;
+
+      ctx.beginPath();
+      ctx.arc(p.x, p.y, p.r, 0, Math.PI*2);
+      ctx.fillStyle = 'rgba(120,170,255,'+p.a+')';
+      ctx.fill();
+    }
+
+    for(var i=0;i<particles.length;i++){
+      for(var j=i+1;j<particles.length;j++){
+        var a=particles[i], b=particles[j];
+        var dx=a.x-b.x, dy=a.y-b.y;
+        var dsq=dx*dx+dy*dy;
+        if(dsq < linkDistSq){
+          var alpha = (1 - dsq/linkDistSq) * 0.15;
+          ctx.strokeStyle = 'rgba(120,170,255,'+alpha+')';
+          ctx.lineWidth = 1;
+          ctx.beginPath();
+          ctx.moveTo(a.x,a.y);
+          ctx.lineTo(b.x,b.y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    raf = requestAnimationFrame(step);
+  }
+
+  hero.addEventListener('pointermove', function(e){
+    var rect = hero.getBoundingClientRect();
+    mouse.x = e.clientX - rect.left;
+    mouse.y = e.clientY - rect.top;
+    mouse.active = true;
+  }, {passive:true});
+  hero.addEventListener('pointerleave', function(){ mouse.active = false; }, {passive:true});
+
+  var resizeTimer;
+  window.addEventListener('resize', function(){
+    clearTimeout(resizeTimer);
+    resizeTimer = setTimeout(resize, 150);
+  }, {passive:true});
+
+  document.addEventListener('visibilitychange', function(){
+    running = document.visibilityState === 'visible';
+  });
+
+  var io2 = new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ running = e.isIntersecting && document.visibilityState === 'visible'; });
+  }, {threshold:0});
+  io2.observe(hero);
+
+  resize();
+  raf = requestAnimationFrame(step);
+})();
+
+// ── Security notice: let the homepage load first, then reveal ──
+var noticeOverlay = document.getElementById('noticeOverlay');
+var noticeBtn = document.getElementById('noticeContinue');
+
+function revealNotice(){
+  document.body.classList.add('notice-lock');
+  noticeOverlay.classList.add('show');
+}
+if(document.readyState === 'complete'){
+  setTimeout(revealNotice, 300);
+} else {
+  window.addEventListener('load', function(){
+    setTimeout(revealNotice, 300);
+  });
+}
+
+noticeBtn.addEventListener('click', function(){
+  noticeOverlay.classList.remove('show');
+  noticeOverlay.classList.add('closing');
+  document.body.classList.remove('notice-lock');
+  setTimeout(function(){ noticeOverlay.remove(); }, 350);
+});
+
+// ── Scroll reveal: re-triggers on the way in AND the way out ──
+var io = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    e.target.classList.toggle('visible', e.isIntersecting);
+  });
+}, {threshold:0.15, rootMargin:'0px 0px -8% 0px'});
+
+document.querySelectorAll('.reveal, .reveal-left, .reveal-right').forEach(function(el, i){
+  el.style.setProperty('--i', i % 6);
+  io.observe(el);
+});
+
+// ── Scroll progress bar ──
+var bar = document.getElementById('progressBar');
+function updateProgress(){
+  var h = document.documentElement;
+  var scrolled = (h.scrollTop) / (h.scrollHeight - h.clientHeight) * 100;
+  bar.style.width = (isNaN(scrolled) ? 0 : scrolled) + '%';
+}
+document.addEventListener('scroll', updateProgress, {passive:true});
+updateProgress();
+
+// ── Mobile nav toggle ──
+var toggle = document.getElementById('navToggle');
+var links = document.getElementById('navLinks');
+toggle.addEventListener('click', function(){
+  var open = links.classList.toggle('open');
+  toggle.classList.toggle('open', open);
+  toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+});
+links.querySelectorAll('a').forEach(function(a){
+  a.addEventListener('click', function(){
+    links.classList.remove('open');
+    toggle.classList.remove('open');
+    toggle.setAttribute('aria-expanded', 'false');
+  });
+});
+</script>
+
+</body>
+</html>
